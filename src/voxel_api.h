@@ -94,8 +94,8 @@ private:
 	int _water_level = 24;
 	TerrainSettings _make_terrain_settings() const;
 	// Terrain settings
-	int _terrain_base_height = 24;
-	float _terrain_amplitude = 9.0f;
+	int _terrain_base_height = 40;
+	float _terrain_amplitude = 20.0f;
 
 	Ref<FastNoiseLite> _terrain_noise;
 	Ref<FastNoiseLite> _biome_noise;

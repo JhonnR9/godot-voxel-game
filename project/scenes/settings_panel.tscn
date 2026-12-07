@@ -50,28 +50,31 @@ theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 28
 theme_override_constants/margin_bottom = 24
 
-[node name="Content" type="VBoxContainer" parent="Center/Panel/Margin"]
+[node name="Content" type="VBoxContainer" parent="Center/Panel/Margin" unique_id=793931188]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Title" type="Label" parent="Center/Panel/Margin/Content"]
+[node name="Title" type="Label" parent="Center/Panel/Margin/Content" unique_id=720283749]
 layout_mode = 2
-text = "Settings"
 theme_override_font_sizes/font_size = 28
+text = "Settings"
 
-[node name="SaveHint" type="Label" parent="Center/Panel/Margin/Content"]
+[node name="SaveHint" type="Label" parent="Center/Panel/Margin/Content" unique_id=1338696996]
 layout_mode = 2
 text = "Changes are saved automatically."
 
-[node name="Categories" type="TabContainer" parent="Center/Panel/Margin/Content"]
+[node name="Categories" type="TabContainer" parent="Center/Panel/Margin/Content" unique_id=1053136421]
 layout_mode = 2
 size_flags_vertical = 3
+current_tab = 1
 
-[node name="Display" type="ScrollContainer" parent="Center/Panel/Margin/Content/Categories"]
+[node name="Display" type="ScrollContainer" parent="Center/Panel/Margin/Content/Categories" unique_id=683790375]
+visible = false
 layout_mode = 2
 horizontal_scroll_mode = 0
+metadata/_tab_index = 0
 
-[node name="Options" type="VBoxContainer" parent="Center/Panel/Margin/Content/Categories/Display"]
+[node name="Options" type="VBoxContainer" parent="Center/Panel/Margin/Content/Categories/Display" unique_id=509325906]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 16
@@ -115,55 +118,43 @@ text = "VSync"
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Graphics" type="ScrollContainer" parent="Center/Panel/Margin/Content/Categories"]
+[node name="Graphics" type="ScrollContainer" parent="Center/Panel/Margin/Content/Categories" unique_id=1930351610]
 layout_mode = 2
 horizontal_scroll_mode = 0
+metadata/_tab_index = 1
 
-[node name="Options" type="VBoxContainer" parent="Center/Panel/Margin/Content/Categories/Graphics"]
+[node name="Options" type="VBoxContainer" parent="Center/Panel/Margin/Content/Categories/Graphics" unique_id=1289716757]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 16
 
-[node name="GraphicsHint" type="Label" parent="Center/Panel/Margin/Content/Categories/Graphics/Options"]
+[node name="GraphicsHint" type="Label" parent="Center/Panel/Margin/Content/Categories/Graphics/Options" unique_id=201667433]
 layout_mode = 2
 text = "Some graphics options are unavailable in this renderer."
 
-[node name="AntialiasingRow" type="HBoxContainer" parent="Center/Panel/Margin/Content/Categories/Graphics/Options"]
+[node name="UpscalingRow" type="HBoxContainer" parent="Center/Panel/Margin/Content/Categories/Graphics/Options" unique_id=566184518]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Label" type="Label" parent="Center/Panel/Margin/Content/Categories/Graphics/Options/AntialiasingRow"]
+[node name="Label" type="Label" parent="Center/Panel/Margin/Content/Categories/Graphics/Options/UpscalingRow" unique_id=859496865]
 custom_minimum_size = Vector2(220, 0)
 layout_mode = 2
 text = "Antialiasing"
 
-[node name="Antialiasing" type="OptionButton" parent="Center/Panel/Margin/Content/Categories/Graphics/Options/AntialiasingRow"]
+[node name="Antialiasing" type="OptionButton" parent="Center/Panel/Margin/Content/Categories/Graphics/Options/UpscalingRow" unique_id=1574544980]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="UpscalingRow" type="HBoxContainer" parent="Center/Panel/Margin/Content/Categories/Graphics/Options"]
+[node name="SsaoRow" type="HBoxContainer" parent="Center/Panel/Margin/Content/Categories/Graphics/Options" unique_id=1670071876]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Label" type="Label" parent="Center/Panel/Margin/Content/Categories/Graphics/Options/UpscalingRow"]
-custom_minimum_size = Vector2(220, 0)
-layout_mode = 2
-text = "3D resolution"
-
-[node name="Upscaling" type="OptionButton" parent="Center/Panel/Margin/Content/Categories/Graphics/Options/UpscalingRow"]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="SsaoRow" type="HBoxContainer" parent="Center/Panel/Margin/Content/Categories/Graphics/Options"]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="Label" type="Label" parent="Center/Panel/Margin/Content/Categories/Graphics/Options/SsaoRow"]
+[node name="Label" type="Label" parent="Center/Panel/Margin/Content/Categories/Graphics/Options/SsaoRow" unique_id=142492706]
 custom_minimum_size = Vector2(220, 0)
 layout_mode = 2
 text = "SSAO (screen shadows)"
 
-[node name="Ssao" type="CheckButton" parent="Center/Panel/Margin/Content/Categories/Graphics/Options/SsaoRow"]
+[node name="Ssao" type="CheckButton" parent="Center/Panel/Margin/Content/Categories/Graphics/Options/SsaoRow" unique_id=1881549814]
 layout_mode = 2
 text = "Enabled"
 
@@ -181,9 +172,8 @@ layout_mode = 2
 size_flags_horizontal = 3
 min_value = 4.0
 max_value = 30.0
-step = 1.0
-rounded = true
 value = 4.0
+rounded = true
 tick_count = 27
 ticks_on_borders = true
 
@@ -207,9 +197,8 @@ layout_mode = 2
 size_flags_horizontal = 3
 min_value = 2.0
 max_value = 6.0
-step = 1.0
-rounded = true
 value = 3.0
+rounded = true
 tick_count = 5
 ticks_on_borders = true
 
@@ -258,11 +247,13 @@ layout_mode = 2
 text = "65%"
 horizontal_alignment = 2
 
-[node name="Audio" type="ScrollContainer" parent="Center/Panel/Margin/Content/Categories"]
+[node name="Audio" type="ScrollContainer" parent="Center/Panel/Margin/Content/Categories" unique_id=1388487785]
+visible = false
 layout_mode = 2
 horizontal_scroll_mode = 0
+metadata/_tab_index = 2
 
-[node name="Options" type="VBoxContainer" parent="Center/Panel/Margin/Content/Categories/Audio"]
+[node name="Options" type="VBoxContainer" parent="Center/Panel/Margin/Content/Categories/Audio" unique_id=1728618318]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 16
@@ -279,8 +270,6 @@ text = "Master volume"
 [node name="MasterVolume" type="HSlider" parent="Center/Panel/Margin/Content/Categories/Audio/Options/MasterVolumeRow" unique_id=1325077106]
 layout_mode = 2
 size_flags_horizontal = 3
-min_value = 0.0
-max_value = 100.0
 value = 100.0
 
 [node name="Value" type="Label" parent="Center/Panel/Margin/Content/Categories/Audio/Options/MasterVolumeRow" unique_id=1325077107]
@@ -301,8 +290,6 @@ text = "Music"
 [node name="MusicVolume" type="HSlider" parent="Center/Panel/Margin/Content/Categories/Audio/Options/MusicVolumeRow" unique_id=1325077110]
 layout_mode = 2
 size_flags_horizontal = 3
-min_value = 0.0
-max_value = 100.0
 value = 100.0
 
 [node name="Value" type="Label" parent="Center/Panel/Margin/Content/Categories/Audio/Options/MusicVolumeRow" unique_id=1325077111]
@@ -323,8 +310,6 @@ text = "Effects"
 [node name="SfxVolume" type="HSlider" parent="Center/Panel/Margin/Content/Categories/Audio/Options/SfxVolumeRow" unique_id=1325077114]
 layout_mode = 2
 size_flags_horizontal = 3
-min_value = 0.0
-max_value = 100.0
 value = 100.0
 
 [node name="Value" type="Label" parent="Center/Panel/Margin/Content/Categories/Audio/Options/SfxVolumeRow" unique_id=1325077115]

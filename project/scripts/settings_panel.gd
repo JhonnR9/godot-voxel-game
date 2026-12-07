@@ -15,8 +15,7 @@ signal close_requested
 @onready var fog_start_value: Label = $Center/Panel/Margin/Content/Categories/Graphics/Options/FogStartRow/FogStartValue
 @onready var vsync: OptionButton = $Center/Panel/Margin/Content/Categories/Display/Options/VSyncRow/VSync
 @onready var graphics_hint: Label = $Center/Panel/Margin/Content/Categories/Graphics/Options/GraphicsHint
-@onready var antialiasing: OptionButton = $Center/Panel/Margin/Content/Categories/Graphics/Options/AntialiasingRow/Antialiasing
-@onready var upscaling: OptionButton = $Center/Panel/Margin/Content/Categories/Graphics/Options/UpscalingRow/Upscaling
+@onready var upscaling: OptionButton = $Center/Panel/Margin/Content/Categories/Graphics/Options/UpscalingRow/Antialiasing
 @onready var ssao: CheckButton = $Center/Panel/Margin/Content/Categories/Graphics/Options/SsaoRow/Ssao
 @onready var master_volume: HSlider = $Center/Panel/Margin/Content/Categories/Audio/Options/MasterVolumeRow/MasterVolume
 @onready var music_volume: HSlider = $Center/Panel/Margin/Content/Categories/Audio/Options/MusicVolumeRow/MusicVolume
@@ -44,24 +43,29 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	vsync.add_item("Off", 0)
 	vsync.add_item("On", 1)
-	antialiasing.add_item("Off", GraphicsOptions.AA_OFF)
+	
+	upscaling.clear()
+
+	# Anti-Aliasing
+	upscaling.add_item("Disabled", GraphicsOptions.AA_OFF)
+
 	if DisplaySettings.graphics.supports_fxaa():
-		antialiasing.add_item("FXAA", GraphicsOptions.AA_FXAA)
-	antialiasing.add_item("MSAA 2×", GraphicsOptions.AA_MSAA_2X)
-	antialiasing.add_item("MSAA 4×", GraphicsOptions.AA_MSAA_4X)
+		upscaling.add_item("FXAA", GraphicsOptions.AA_FXAA)
+		upscaling.add_item("MSAA 2×", GraphicsOptions.AA_MSAA_2X)
+		upscaling.add_item("MSAA 4×", GraphicsOptions.AA_MSAA_4X)
+
+	# 3D Resolution
 	upscaling.add_item("Native", GraphicsOptions.UPSCALE_NATIVE)
-	if DisplaySettings.graphics.supports_fsr1():
-		upscaling.add_item("FSR 1 Quality", GraphicsOptions.UPSCALE_FSR1_QUALITY)
-		upscaling.add_item("FSR 1 Balanced", GraphicsOptions.UPSCALE_FSR1_BALANCED)
-		upscaling.add_item("FSR 1 Performance", GraphicsOptions.UPSCALE_FSR1_PERFORMANCE)
+
 	if DisplaySettings.graphics.supports_fsr2():
+		upscaling.add_item("FSR 2 Native (TAA)", GraphicsOptions.UPSCALE_FSR2_NATIVE)
 		upscaling.add_item("FSR 2 Quality", GraphicsOptions.UPSCALE_FSR2_QUALITY)
 		upscaling.add_item("FSR 2 Balanced", GraphicsOptions.UPSCALE_FSR2_BALANCED)
 		upscaling.add_item("FSR 2 Performance", GraphicsOptions.UPSCALE_FSR2_PERFORMANCE)
 	graphics_hint.visible = not DisplaySettings.graphics.supports_fsr2()
-	upscaling.disabled = not DisplaySettings.graphics.supports_fsr1()
+
 	if upscaling.disabled:
-		upscaling.tooltip_text = "FSR 1 and FSR 2 need the Forward+ renderer."
+		upscaling.tooltip_text = "FSR 2 requires the Forward+ renderer."
 	ssao.disabled = not DisplaySettings.graphics.supports_ssao()
 	if ssao.disabled:
 		ssao.tooltip_text = "SSAO requires Forward+ or Compatibility; voxel AO remains active."
@@ -72,8 +76,7 @@ func _ready() -> void:
 	distance_fog.toggled.connect(_on_fog_toggled)
 	fog_start.value_changed.connect(_on_fog_start_changed)
 	vsync.item_selected.connect(_apply_settings)
-	antialiasing.item_selected.connect(func(_index: int): DisplaySettings.graphics.set_aa_mode(antialiasing.get_selected_id()))
-	upscaling.item_selected.connect(func(_index: int): DisplaySettings.graphics.set_upscale_mode(upscaling.get_selected_id()))
+	upscaling.item_selected.connect(_on_graphics_option_selected)
 	ssao.toggled.connect(DisplaySettings.graphics.set_ssao_enabled)
 	master_volume.value_changed.connect(_on_master_volume_changed)
 	music_volume.value_changed.connect(_on_music_volume_changed)
@@ -88,6 +91,10 @@ func configure(api: VoxelAPI = null) -> void:
 	if is_node_ready():
 		_load_settings()
 
+func _on_graphics_option_selected(_index: int) -> void:
+	var value := upscaling.get_selected_id()
+	DisplaySettings.graphics.graphics_mode = value
+		
 func _load_settings() -> void:
 	var settings: Dictionary
 	if world_api and is_instance_valid(world_api):
@@ -107,8 +114,7 @@ func _load_settings() -> void:
 	vertical_distance.set_block_signals(false)
 	_update_value_labels()
 	_select_id(vsync, 1 if bool(settings.get("vsync", true)) else 0)
-	_select_id(antialiasing, DisplaySettings.graphics.aa_mode)
-	_select_id(upscaling, DisplaySettings.graphics.upscale_mode)
+	_select_id(upscaling, DisplaySettings.graphics.graphics_mode)
 	ssao.set_pressed_no_signal(DisplaySettings.graphics.ssao_enabled and DisplaySettings.graphics.supports_ssao())
 	master_volume.set_block_signals(true)
 	music_volume.set_block_signals(true)

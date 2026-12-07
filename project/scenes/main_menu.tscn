@@ -5,9 +5,7 @@
 
 [sub_resource type="LabelSettings" id="LabelSettings_rhts7"]
 font_size = 96
-font_shadow_color = Color(0, 0, 0, 0.8)
 shadow_size = 4
-shadow_offset_y = 4
 
 [node name="MainMenu" type="Control" unique_id=1897305354]
 layout_mode = 3
@@ -20,7 +18,7 @@ size_flags_horizontal = 6
 size_flags_vertical = 6
 script = ExtResource("1_l6cm7")
 
-[node name="Background" type="SubViewportContainer" parent="."]
+[node name="Background" type="SubViewportContainer" parent="." unique_id=1709076123]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -29,31 +27,31 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 stretch = true
-stretch_shrink = 1
 
-[node name="Viewport" type="SubViewport" parent="Background"]
+[node name="Viewport" type="SubViewport" parent="Background" unique_id=1189069634]
 own_world_3d = true
+handle_input_locally = false
 msaa_3d = 2
-size = Vector2i(640, 360)
+size = Vector2i(1920, 1080)
 render_target_update_mode = 4
 
-[node name="Backdrop" type="Node3D" parent="Background/Viewport"]
+[node name="Backdrop" type="Node3D" parent="Background/Viewport" unique_id=2001879668]
 
-[node name="VoxelAPI" type="VoxelAPI" parent="Background/Viewport/Backdrop"]
+[node name="VoxelAPI" type="VoxelAPI" parent="Background/Viewport/Backdrop" unique_id=1919714459]
 
-[node name="Camera3D" type="Camera3D" parent="Background/Viewport/Backdrop"]
+[node name="Camera3D" type="Camera3D" parent="Background/Viewport/Backdrop" unique_id=696741706]
 current = true
 fov = 65.0
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Background/Viewport/Backdrop"]
-rotation_degrees = Vector3(-38, -35, 0)
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Background/Viewport/Backdrop" unique_id=1684640536]
+transform = Transform3D(0.81915206, 0.35312894, -0.45198444, 0, 0.7880108, 0.6156615, 0.57357645, -0.5043204, 0.64550066, 0, 0, 0)
 light_color = Color(1, 0.88, 0.72, 1)
 light_energy = 1.2
 shadow_enabled = true
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="Background/Viewport/Backdrop"]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Background/Viewport/Backdrop" unique_id=2009089054]
 
-[node name="Shade" type="ColorRect" parent="."]
+[node name="Shade" type="ColorRect" parent="." unique_id=5241888]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -116,6 +114,3 @@ text = "Quit"
 [node name="SettingsPanel" parent="." unique_id=1706740361 instance=ExtResource("2_settings")]
 visible = false
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0

@@ -2,9 +2,9 @@ extends CharacterBody3D
 
 enum Mode { WALK, FLY, NOCLIP }
 
-@export var speed := 5.0
-@export var fly_speed := 8.0
-@export var noclip_speed := 12.0
+@export var speed := 100.0
+@export var fly_speed := 100.0
+@export var noclip_speed := 100.0
 @export var jump_force := 8.0
 @export var mouse_sensitivity := 0.003
 

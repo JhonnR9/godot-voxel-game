@@ -20,9 +20,9 @@ windows.x86_32.single.debug = "./windows/gdextension-game.windows.template_debug
 windows.x86_32.double.debug = "./windows/gdextension-game.windows.template_debug.x86_32.double.dll"
 windows.x86_32.single.release = "./windows/gdextension-game.windows.template_release.x86_32.dll"
 windows.x86_32.double.release = "./windows/gdextension-game.windows.template_release.x86_32.double.dll"
-
-windows.x86_64.single.debug = "./windows/gdextension-game.windows.template_debug.x86_64.dll"
-windows.x86_64.double.debug = "./windows/gdextension-game.windows.template_debug.x86_64.double.dll"
+                                    
+windows.x86_64.single.debug = "./windows/libgdextension-game.windows.template_debug.x86_64.dll"
+windows.x86_64.double.debug = "./windows/libgdextension-game.windows.template_debug.x86_64.double.dll"
 windows.x86_64.single.release = "./windows/gdextension-game.windows.template_release.x86_64.dll"
 windows.x86_64.double.release = "./windows/gdextension-game.windows.template_release.x86_64.double.dll"
 
