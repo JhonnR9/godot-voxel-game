@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode unshaded, blend_mix, depth_draw_opaque, cull_back;
+render_mode unshaded, blend_mix, depth_draw_never, cull_back;
 
 global uniform float world_daylight;
 
@@ -16,6 +16,9 @@ uniform float WDBrightness : hint_range(0.0, 3.0, 0.05) = 1.5;
 uniform float WDFreq : hint_range(0.2, 0.9, 0.05) = 0.6;
 uniform float WDSize : hint_range(0.6, 1.2, 0.05) = 0.9;
 uniform float WDSpeed : hint_range(1.0, 20.0, 0.05) = 4.0;
+// Keeps the fluid visibly incandescent without writing a depth value over
+// the solid geometry behind it.
+uniform float fluid_emission_strength : hint_range(0.0, 8.0, 0.1) = 2.8;
 uniform vec2 tiling = vec2(1.0);
 uniform vec2 offSetSpeed = vec2(0.1);
 
@@ -87,5 +90,6 @@ void fragment() {
 	water_color = mix(water_color, lit_water_color, colorCorection);
 
 	ALBEDO = water_color;
+	EMISSION = animated_water * fluid_emission_strength;
 	ALPHA = 0.99;
 }

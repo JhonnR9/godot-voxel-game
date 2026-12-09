@@ -28,9 +28,18 @@ voxel::Block ChunkMeshBuilder::_get_block(const ChunkNeighbors &n, int x, int y,
 
 bool ChunkMeshBuilder::_is_face_visible(const ChunkNeighbors &n, int x, int y, int z, const voxel::Block current_block) {
 	const voxel::Block neighbor = _get_block(n, x, y, z);
-	return voxel::is_air(neighbor) ||
-			(voxel::is_collidable(current_block) &&
-					(voxel::is_transparent(neighbor) || voxel::is_cutout(neighbor)));
+	if (voxel::is_air(neighbor)) return true;
+
+	// A fluid/cutout neighbour must never make a solid block lose its face.
+	// The old test only handled the solid->transparent direction, which left
+	// the fluid's own side absent and made the shared boundary look deleted.
+	if (voxel::is_transparent(neighbor) || voxel::is_cutout(neighbor)) {
+		return voxel::is_collidable(current_block);
+	}
+
+	// Render the fluid side against a solid block as well.  This is separate
+	// from the test above so two opaque blocks still share one hidden boundary.
+	return voxel::is_transparent(current_block) && voxel::is_collidable(neighbor);
 }
 
 bool ChunkMeshBuilder::_is_crossed_plant(const voxel::Block block) {
