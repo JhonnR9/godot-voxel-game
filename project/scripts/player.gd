@@ -2,9 +2,11 @@ extends CharacterBody3D
 
 enum Mode { WALK, FLY, NOCLIP }
 
-@export var speed := 100.0
-@export var fly_speed := 100.0
-@export var noclip_speed := 100.0
+@export var speed := 6.0
+@export var fly_speed := 8.0
+@export var noclip_speed := 8.0
+@export var sprint_multiplier := 2.0
+@export var flight_sprint_multiplier := 2.5
 @export var jump_force := 8.0
 @export var mouse_sensitivity := 0.003
 
@@ -29,6 +31,7 @@ var footstep_streams: Dictionary = {}
 var footstep_timer := 0.0
 var was_underwater := false
 var ocean_audio_amount := 0.0
+var developer_console: CanvasLayer
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -36,8 +39,16 @@ func _ready() -> void:
 	_create_underwater_overlay()
 	_create_water_audio()
 	_create_inventory_ui()
+	_create_developer_console()
 	if world:
 		world.set_focus_node(self)
+
+func _create_developer_console() -> void:
+	var console_script := load("res://scripts/developer_console.gd")
+	developer_console = console_script.new()
+	developer_console.name = "DeveloperConsole"
+	developer_console.player = self
+	add_child(developer_console)
 
 func _create_inventory_ui() -> void:
 	var inventory_layer := CanvasLayer.new()
@@ -55,6 +66,14 @@ func _create_inventory_ui() -> void:
 
 func _input(event: InputEvent) -> void:
 	if world and world.is_initial_loading():
+		return
+	if event.is_action_pressed("toggle_console") and not event.is_echo():
+		developer_console.toggle()
+		get_viewport().set_input_as_handled()
+		return
+	if developer_console.visible and event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
+		developer_console.toggle()
+		get_viewport().set_input_as_handled()
 		return
 	if not (event is InputEventKey) or not event.pressed or event.is_echo():
 		return
@@ -163,6 +182,7 @@ func _physics_process(delta: float) -> void:
 		current_mode = Mode.WALK if current_mode == Mode.NOCLIP else Mode.NOCLIP
 
 	collision_shape.disabled = (current_mode == Mode.NOCLIP)
+	var speed_multiplier := sprint_multiplier if Input.is_action_pressed("sprint") else 1.0
 
 	var direction := Vector3.ZERO
 	var forward := -transform.basis.z
@@ -190,8 +210,8 @@ func _physics_process(delta: float) -> void:
 
 		if direction.length() > 0:
 			direction = direction.normalized()
-			current_velocity.x = direction.x * speed
-			current_velocity.z = direction.z * speed
+			current_velocity.x = direction.x * speed * speed_multiplier
+			current_velocity.z = direction.z * speed * speed_multiplier
 		else:
 			current_velocity.x = lerp(current_velocity.x, 0.0, 0.15)
 			current_velocity.z = lerp(current_velocity.z, 0.0, 0.15)
@@ -201,7 +221,9 @@ func _physics_process(delta: float) -> void:
 		if Input.is_action_pressed("move_down"):
 			direction.y -= 1
 
-		var speed_to_use := fly_speed if current_mode == Mode.FLY else noclip_speed
+		var mode_speed := fly_speed if current_mode == Mode.FLY else noclip_speed
+		var mode_speed_multiplier := flight_sprint_multiplier if current_mode == Mode.FLY and Input.is_action_pressed("sprint") else speed_multiplier
+		var speed_to_use := mode_speed * mode_speed_multiplier
 
 		if direction.length() > 0:
 			current_velocity = direction.normalized() * speed_to_use
@@ -242,6 +264,8 @@ func _update_footsteps(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if world and world.is_initial_loading():
+		return
+	if developer_console != null and developer_console.visible:
 		return
 	if InventoryManager.is_mouse_unlocked():
 		return

@@ -82,7 +82,7 @@ layout_mode = 2
 
 [node name="Title" type="Label" parent="HUD/Header" unique_id=1033995527]
 layout_mode = 2
-text = "Voxelcraft"
+text = "Voxelcraft 2"
 label_settings = SubResource("LabelSettings_rhts7")
 uppercase = true
 

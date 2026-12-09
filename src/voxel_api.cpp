@@ -596,9 +596,11 @@ void VoxelAPI::_apply_distance_fog() const {
 	environment->set_fog_depth_curve(1.0f);
 }
 
-void VoxelAPI::set_render_settings(const Dictionary &p_settings) {
+void VoxelAPI::set_render_settings(const Dictionary &p_settings, const bool p_persist) {
 	const Dictionary normalized = _normalize_render_settings(p_settings);
-	set_default_render_settings(normalized);
+	if (p_persist) {
+		set_default_render_settings(normalized);
+	}
 	_apply_render_settings_fields(normalized, true);
 }
 
@@ -1097,7 +1099,7 @@ void VoxelAPI::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_initial_loading_total_chunks"), &VoxelAPI::get_initial_loading_total_chunks);
 	ClassDB::bind_method(D_METHOD("get_initial_loading_ready_chunks"), &VoxelAPI::get_initial_loading_ready_chunks);
 	ClassDB::bind_method(D_METHOD("get_initial_loading_progress"), &VoxelAPI::get_initial_loading_progress);
-	ClassDB::bind_method(D_METHOD("set_render_settings", "settings"), &VoxelAPI::set_render_settings);
+	ClassDB::bind_method(D_METHOD("set_render_settings", "settings", "persist"), &VoxelAPI::set_render_settings, DEFVAL(true));
 	ClassDB::bind_method(D_METHOD("get_render_settings"), &VoxelAPI::get_render_settings);
 	ClassDB::bind_static_method(VoxelAPI::get_class_static(), D_METHOD("get_default_render_settings"), &VoxelAPI::get_default_render_settings);
 	ClassDB::bind_static_method(VoxelAPI::get_class_static(), D_METHOD("set_default_render_settings", "settings"), &VoxelAPI::set_default_render_settings);

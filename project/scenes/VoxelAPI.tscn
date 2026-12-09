@@ -48,9 +48,9 @@ adjustment_saturation = 0.88
 [node name="Player" type="CharacterBody3D" parent="." unique_id=1837014228 node_paths=PackedStringArray("head", "camera", "collision_shape", "world")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 87.2847, 0)
 script = ExtResource("1_xo6ui")
-speed = null
-fly_speed = null
-noclip_speed = null
+speed = 6.0
+fly_speed = 8.0
+noclip_speed = 8.0
 jump_force = null
 mouse_sensitivity = null
 head = NodePath("Head")

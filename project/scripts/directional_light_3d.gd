@@ -1,18 +1,19 @@
 extends DirectionalLight3D
 
-# Full cycle: 13 minutes above the horizon, 7 minutes below it.
-@export_range(60.0, 7200.0, 30.0) var duracao_dia: float = 1200.0
+# Full cycle: roughly 6.5 minutes above the horizon, 3.5 minutes below it.
+@export_range(60.0, 7200.0, 30.0) var duracao_dia: float = 600.0
 @export_range(0.1, 0.9, 0.01) var proporcao_dia: float = 0.65
 @export_range(0.0, 24.0) var hora: float = 8.0
 
-@export_range(0.0, 0.15, 0.005) var luz_ambiente_noturna: float = 0.025
-@export_range(0.0, 0.1, 0.005) var luz_da_lua: float = 0.015
+@export_range(0.0, 0.3, 0.005) var luz_ambiente_noturna: float = 0.12
+@export_range(0.0, 0.3, 0.005) var luz_da_lua: float = 0.16
 
 var tempo: float = 0.0
 var _environment: Environment
-var _sky_material: ProceduralSkyMaterial
+var _sky_material: ShaderMaterial
 var _moon: DirectionalLight3D
 var _visual_timer: float = 0.0
+var time_scale := 1.0
 
 func _ready() -> void:
 	var world_environment := get_node_or_null("../WorldEnvironment") as WorldEnvironment
@@ -23,10 +24,9 @@ func _ready() -> void:
 		_environment.ambient_light_sky_contribution = 0.0
 		_environment.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
 		if _environment.sky != null:
-			_sky_material = _environment.sky.sky_material as ProceduralSkyMaterial
-			if _sky_material != null:
-				_sky_material.sun_angle_max = 2.0
-				_sky_material.sun_curve = 0.07
+			_sky_material = ShaderMaterial.new()
+			_sky_material.shader = load("res://shaders/voxel_sky.gdshader")
+			_environment.sky.sky_material = _sky_material
 	var display_settings := get_node_or_null("/root/DisplaySettings")
 	if _environment != null and display_settings != null:
 		var graphics: Object = display_settings.get("graphics")
@@ -34,7 +34,7 @@ func _ready() -> void:
 			graphics.call("apply_environment", _environment)
 	_moon = DirectionalLight3D.new()
 	_moon.name = "MoonLight"
-	_moon.light_color = Color(0.43, 0.53, 0.78)
+	_moon.light_color = Color(0.48, 0.62, 1.0)
 	_moon.shadow_enabled = false
 	add_child(_moon)
 	set_hour(hora)
@@ -48,10 +48,13 @@ func set_hour(value: float) -> void:
 	_update_light_direction()
 	_update_lighting()
 
+func set_time_scale(value: float) -> void:
+	time_scale = clampf(value, 0.0, 20.0)
+
 func _process(delta: float) -> void:
 	var duration := maxf(duracao_dia, 60.0)
 	var daylight_span := clampf(proporcao_dia, 0.1, 0.9)
-	tempo = fposmod(tempo + delta, duration)
+	tempo = fposmod(tempo + delta * time_scale, duration)
 	var phase := tempo / duration
 	hora = fposmod(6.0 + (phase / daylight_span * 12.0 if phase < daylight_span else 12.0 + (phase - daylight_span) / (1.0 - daylight_span) * 12.0), 24.0)
 	# Shadow direction must move every frame, independently of the sky refresh.
@@ -77,13 +80,14 @@ func _update_lighting() -> void:
 	if _moon != null:
 		_moon.light_energy = smoothstep(0.05, 0.55, -elevation) * luz_da_lua
 	RenderingServer.global_shader_parameter_set("world_daylight", daylight)
+	if _sky_material != null:
+		_sky_material.set_shader_parameter("daylight", daylight)
+		_sky_material.set_shader_parameter("twilight", twilight)
+		_sky_material.set_shader_parameter("sun_direction", global_basis.z.normalized())
+		if _moon != null:
+			_sky_material.set_shader_parameter("moon_direction", _moon.global_basis.z.normalized())
 	if _environment == null:
 		return
-	_environment.ambient_light_color = Color(0.24, 0.30, 0.46).lerp(Color(0.78, 0.84, 0.94), daylight)
+	_environment.ambient_light_color = Color(0.35, 0.48, 0.78).lerp(Color(0.78, 0.84, 0.94), daylight)
 	_environment.ambient_light_energy = lerpf(luz_ambiente_noturna, 0.45, daylight)
 	_environment.fog_light_color = Color(0.008, 0.012, 0.024).lerp(Color(0.57, 0.68, 0.81), daylight).lerp(Color(0.68, 0.40, 0.29), twilight * 0.35)
-	if _sky_material != null:
-		_sky_material.sky_top_color = Color(0.008, 0.013, 0.032).lerp(Color(0.22, 0.43, 0.73), daylight)
-		_sky_material.sky_horizon_color = Color(0.012, 0.018, 0.038).lerp(Color(0.70, 0.81, 0.94), daylight).lerp(Color(0.94, 0.46, 0.25), twilight * 0.7)
-		_sky_material.ground_bottom_color = Color(0.008, 0.011, 0.019).lerp(Color(0.16, 0.20, 0.25), daylight)
-		_sky_material.ground_horizon_color = _sky_material.sky_horizon_color

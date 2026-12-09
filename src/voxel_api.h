@@ -48,7 +48,7 @@ public:
 	int get_initial_loading_total_chunks() const { return _initial_loading_chunks.size(); }
 	int get_initial_loading_ready_chunks() const;
 	float get_initial_loading_progress() const;
-	void set_render_settings(const Dictionary &p_settings);
+	void set_render_settings(const Dictionary &p_settings, bool p_persist = true);
 	Dictionary get_render_settings() const;
 	static Dictionary get_default_render_settings();
 	Dictionary get_pipeline_stats() const;

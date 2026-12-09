@@ -39,7 +39,7 @@ func _setup_background() -> void:
 	$Background/Viewport/Backdrop/WorldEnvironment.environment = environment
 	preview.set_render_settings({"render_distance": 4, "vertical_render_distance": 2,
 		"distance_fog_enabled": true, "distance_fog_start_percent": 65,
-		"vsync": VoxelAPI.get_default_render_settings().get("vsync", true)})
+		"vsync": VoxelAPI.get_default_render_settings().get("vsync", true)}, false)
 	preview.set_pipeline_settings({"finalize_budget_ms": 1.0})
 	preview.set_focus_position(Vector3(8, 48, 8))
 	preview.start_preview(PREVIEW_SEED)
